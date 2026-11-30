@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@source not "../legacy";
+
+@theme {
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --color-ink: #211813;
+  --color-coffee: #3d2d23;
+  --color-paper: #fbf7ef;
+  --color-sand: #eee3d1;
+  --color-gold: #e9c187;
+  --color-gold-light: #f4d8ae;
+  --color-bronze: #79502d;
+  --color-wine: #54292b;
+  --color-wine-light: #714248;
+  --color-muted: #625247;
+  --color-line: #ded1bf;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased motion-safe:scroll-smooth;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-current;
+  }
+
+  ::selection {
+    @apply bg-gold text-ink;
+  }
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-[calc(100%-2.5rem)] max-w-[81rem] sm:w-[calc(100%-4rem)] lg:w-[calc(100%-7rem)];
+  }
+
+  .pill {
+    @apply inline-flex min-h-12 w-fit items-center justify-center rounded-full border border-transparent px-5 py-2 text-center text-sm leading-snug font-semibold motion-safe:transition-colors sm:px-6;
+  }
+
+  .inline-link {
+    @apply inline-block w-fit text-sm font-semibold underline decoration-current/50 underline-offset-5 hover:decoration-current motion-safe:transition-colors;
+  }
+
+  .section-label {
+    @apply text-sm font-semibold tracking-[.15em] uppercase;
+  }
+
+  .section-heading {
+    @apply font-display text-[clamp(3.25rem,6.1vw,6.35rem)] leading-[.93] tracking-[-.035em];
+  }
+
+  .hero-wash {
+    background-image: radial-gradient(ellipse at 75% 43%, #e9d8bb 0%, transparent 67%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-rise {
+      animation: rise-in 680ms cubic-bezier(.2,.65,.28,1) var(--motion-delay, 0ms) both;
+    }
+
+    .hero-image {
+      animation: portrait-in 720ms cubic-bezier(.2,.75,.22,1) both;
+    }
+
+    .hero-image img {
+      animation: portrait-settle 1450ms cubic-bezier(.2,.75,.22,1) both;
+    }
+
+    [data-reveal].is-revealed {
+      animation: reveal-in 720ms cubic-bezier(.2,.65,.28,1) both;
+    }
+
+    .style-dialog[open] {
+      animation: rise-in 240ms ease-out both;
+    }
+  }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes portrait-in {
+    from { opacity: .7; clip-path: inset(4% 0 0); transform: translateY(.75rem); }
+    to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+  }
+
+  @keyframes portrait-settle {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes reveal-in {
+    from { opacity: .55; transform: translateY(1.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
